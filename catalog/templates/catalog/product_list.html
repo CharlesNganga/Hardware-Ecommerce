@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | {{ shop_name }}{% endblock %}
+
+{% block content %}
+  <nav aria-label="Breadcrumb" class="text-sm">
+    <a href="{% url 'pages:home' %}" class="underline">Home</a> &rsaquo;
+    {% if category %}<a href="{% url 'catalog:products' %}" class="underline">Products</a> &rsaquo; <span class="font-semibold text-gray-900">{{ category.name }}</span>
+    {% else %}<span class="font-semibold text-gray-900">{{ title }}</span>{% endif %}
+  </nav>
+
+  <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+    <h1 class="text-2xl font-bold md:text-3xl">{{ title }}</h1>
+    <p class="text-sm">{{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }}</p>
+  </div>
+
+  <ul class="mt-4 flex gap-2 overflow-x-auto pb-1 md:hidden" aria-label="Categories">
+    {% for c in nav_categories %}
+      <li class="shrink-0"><a href="{{ c.get_absolute_url }}" class="btn rounded-full {% if c == category %}btn-primary{% else %}btn-secondary{% endif %}">{{ c.name }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <div class="mt-6 flex items-start gap-8">
+    <aside class="card hidden w-56 shrink-0 p-4 md:block" aria-label="Categories">
+      <h2 class="font-semibold text-gray-900">Categories</h2>
+      <ul class="mt-2">
+        {% for c in nav_categories %}
+          <li><a href="{{ c.get_absolute_url }}" class="flex min-h-10 items-center {% if c == category %}font-bold text-gray-900{% endif %}"{% if c == category %} aria-current="page"{% endif %}>{{ c.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      {% if products %}
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {% for product in products %}{% include "components/product_card.html" %}{% endfor %}
+        </div>
+        <div class="mt-8">{% include "components/pagination.html" %}</div>
+      {% else %}
+        <div class="card p-6">
+          <p class="font-semibold text-gray-900">No products found</p>
+          <p class="mt-1">{% if is_search %}Check the spelling, try fewer words, or browse a category.{% else %}There is nothing in this list yet.{% endif %}</p>
+          <p class="mt-4"><a href="{% url 'catalog:products' %}" class="btn btn-secondary">See all products</a></p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

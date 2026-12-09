@@ -1,5 +1,9 @@
+from datetime import timedelta
+
 from django.db import models
 from django.db.models import Q
+from django.urls import reverse
+from django.utils import timezone
 
 
 class Category(models.Model):
@@ -12,6 +16,9 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse("catalog:category", args=[self.slug])
 
 
 class Brand(models.Model):
@@ -67,3 +74,25 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse("catalog:product", args=[self.slug])
+
+    @property
+    def available_quantity(self):
+        # Phase 3 subtracts quantities committed to paid and recently placed orders.
+        return self.stock_on_hand
+
+    @property
+    def stock_status(self):
+        """ "out", "low" or "in". Customers see words, never the number."""
+        available = self.available_quantity
+        if available <= 0:
+            return "out"
+        if available <= self.low_stock_level:
+            return "low"
+        return "in"
+
+    @property
+    def is_new(self):
+        return self.created_at >= timezone.now() - timedelta(days=30)

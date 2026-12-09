@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load shop %}
+
+{% block title %}{{ product.name }} | {{ shop_name }}{% endblock %}
+{% block meta_description %}{% if product.description %}{{ product.description|truncatechars:155 }}{% else %}{{ product.name }} at {{ shop_name }}. {{ product.price|kes }} per {{ product.unit }}. Pay with M-Pesa.{% endif %}{% endblock %}
+
+{% block content %}
+  <nav aria-label="Breadcrumb" class="text-sm">
+    <a href="{% url 'pages:home' %}" class="underline">Home</a> &rsaquo;
+    <a href="{{ product.category.get_absolute_url }}" class="underline">{{ product.category.name }}</a> &rsaquo;
+    <span class="font-semibold text-gray-900">{{ product.name }}</span>
+  </nav>
+
+  <div class="mt-6 grid gap-6 md:grid-cols-2 md:gap-10">
+    <div class="relative">
+      <div class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 bg-gray-100 text-gray-600">No photo yet</div>
+      {% if product.is_new %}<span class="badge badge-new absolute top-3 left-3">New</span>{% endif %}
+    </div>
+
+    <div class="flex flex-col gap-4">
+      {% if product.brand %}<p class="font-semibold">{{ product.brand.name }}</p>{% endif %}
+      <h1 class="text-2xl font-bold md:text-3xl">{{ product.name }}</h1>
+      <p class="price text-3xl">{{ product.price|kes }} <span class="text-base font-normal text-gray-600">/ {{ product.unit }}</span></p>
+      {% include "components/stock_badge.html" %}
+      <p class="card p-3 text-sm">Pickup or delivery. The delivery fee is shown at checkout.</p>
+    </div>
+  </div>
+
+  {% if product.description %}
+    <section class="card mt-8 p-5" aria-labelledby="description-title">
+      <h2 id="description-title" class="text-xl font-bold">Description</h2>
+      <p class="mt-2 whitespace-pre-line">{{ product.description }}</p>
+    </section>
+  {% endif %}
+
+  {% if related %}
+    <section class="mt-10" aria-labelledby="related-title">
+      <h2 id="related-title" class="text-xl font-bold">More from {{ product.category.name }}</h2>
+      <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {% for product in related %}{% include "components/product_card.html" %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

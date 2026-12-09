@@ -3,6 +3,7 @@
 /* Template folders Tailwind scans for class names. Add a line per new app. */
 @source "../../templates";
 @source "../../pages/templates";
+@source "../../catalog/templates";
 
 @import "./tokens.css";
 @import "./base.css";
