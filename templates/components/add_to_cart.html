@@ -1,0 +1,14 @@
+{# Needs: product. Optional: with_quantity (show a quantity box). #}
+{% if product.stock_status == "out" %}
+  <button type="button" disabled class="btn btn-secondary w-full cursor-not-allowed text-gray-600">Out of stock</button>
+{% else %}
+  <form method="post" action="{% url 'orders:cart_add' product.pk %}" class="flex gap-3">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if with_quantity %}
+      <label class="sr-only" for="qty-{{ product.pk }}">Quantity</label>
+      <input id="qty-{{ product.pk }}" type="number" name="quantity" value="1" min="1" inputmode="numeric" class="field-input w-20 shrink-0">
+    {% endif %}
+    <button type="submit" class="btn btn-primary flex-1">Add to cart</button>
+  </form>
+{% endif %}

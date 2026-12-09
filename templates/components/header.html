@@ -18,6 +18,8 @@
 
     <a href="{% url 'pages:home' %}" class="order-2 flex-1 text-center text-xl font-bold text-gray-900 hover:text-brand-600 md:order-2 md:flex-none md:justify-self-center">{{ shop_name }}</a>
 
+    <a href="{% url 'orders:cart' %}" aria-label="Cart, {{ cart_count }} item{{ cart_count|pluralize }}" class="order-2 flex min-h-11 items-center font-semibold text-gray-900 md:hidden">Cart ({{ cart_count }})</a>
+
     <nav aria-label="Main" class="hidden items-center gap-6 md:order-1 md:flex">
       <a href="{% url 'pages:home' %}" class="flex min-h-11 items-center font-semibold text-gray-900 hover:text-brand-600">Home</a>
       <details class="relative">
@@ -33,7 +35,8 @@
       <a href="{% url 'catalog:products' %}" class="flex min-h-11 items-center font-semibold text-gray-900 hover:text-brand-600">All products</a>
     </nav>
 
-    <form action="{% url 'catalog:search' %}" method="get" role="search" class="order-3 flex w-full md:max-w-md md:justify-self-end">
+    <div class="order-3 flex w-full items-center gap-5 md:justify-self-end">
+    <form action="{% url 'catalog:search' %}" method="get" role="search" class="flex flex-1 md:max-w-md">
       <label for="search-q" class="sr-only">Search products</label>
       <select name="category" aria-label="Search in category" class="field-input hidden w-32 shrink-0 rounded-r-none sm:block">
         <option value="">All</option>
@@ -44,6 +47,8 @@
       <input id="search-q" type="search" name="q" value="{{ q|default:'' }}" placeholder="Search products" class="field-input min-w-0 flex-1 rounded-none sm:border-l-0">
       <button type="submit" class="btn btn-primary shrink-0 rounded-l-none">Search</button>
     </form>
+    <a href="{% url 'orders:cart' %}" aria-label="Cart, {{ cart_count }} item{{ cart_count|pluralize }}" class="hidden min-h-11 items-center font-semibold whitespace-nowrap text-gray-900 hover:text-brand-600 md:flex">Cart ({{ cart_count }})</a>
+    </div>
 
   </div>
 </header>
