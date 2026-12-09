@@ -1,0 +1,11 @@
+{% load shop %}
+<article class="card flex flex-col gap-2 p-3 md:p-4">
+  <a href="{{ product.get_absolute_url }}" tabindex="-1" aria-hidden="true" class="relative block">
+    <div class="flex aspect-square items-center justify-center rounded-lg bg-gray-100 text-sm text-gray-600">No photo yet</div>
+    {% if product.is_new %}<span class="badge badge-new absolute top-2 left-2">New</span>{% endif %}
+  </a>
+  {% if product.brand %}<p class="text-sm text-gray-600">{{ product.brand.name }}</p>{% endif %}
+  <h3 class="line-clamp-2 min-h-10 font-semibold text-gray-900"><a href="{{ product.get_absolute_url }}" class="hover:text-brand-600">{{ product.name }}</a></h3>
+  <p class="price">{{ product.price|kes }} <span class="text-sm font-normal text-gray-600">/ {{ product.unit }}</span></p>
+  {% include "components/stock_badge.html" %}
+</article>

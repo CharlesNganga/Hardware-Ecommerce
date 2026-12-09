@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ shop_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Order hardware and building supplies online from {{ shop_name }}. Pay with M-Pesa; pickup or delivery.{% endblock %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body class="flex min-h-screen flex-col">
@@ -11,8 +12,9 @@
 
   {% include "components/top_bar.html" %}
   {% include "components/header.html" %}
+  {% block hero %}{% endblock %}
 
-  <main id="main" class="container-page flex-1 py-10 md:py-14">
+  <main id="main" class="container-page w-full flex-1 py-8 md:py-12">
     {% block content %}{% endblock %}
   </main>
 

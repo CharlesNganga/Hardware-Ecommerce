@@ -1,0 +1,7 @@
+{% if product.stock_status == "out" %}
+  <p><span class="badge badge-out"><span aria-hidden="true">&#10005;</span> Out of stock</span></p>
+{% elif product.stock_status == "low" %}
+  <p><span class="badge badge-low"><span aria-hidden="true">!</span> Low stock</span></p>
+{% else %}
+  <p><span class="badge badge-ok"><span aria-hidden="true">&#10003;</span> In stock</span></p>
+{% endif %}

@@ -1,5 +1,18 @@
 <footer class="border-t border-gray-200 bg-white">
-  <div class="container-page py-6 text-sm text-gray-600">
-    <p>&copy; {% now "Y" %} {{ shop_name }}</p>
+  <div class="container-page grid gap-8 py-8 text-sm md:grid-cols-3">
+    <div>
+      <p class="text-base font-bold text-gray-900">{{ shop_name }}</p>
+      <p class="mt-2 text-gray-600">Hardware and building supplies. Order online, pay with M-Pesa, pick up or have it delivered.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-gray-900">Shop</p>
+      <ul class="mt-2">
+        {% for category in nav_categories %}
+          <li><a href="{{ category.get_absolute_url }}" class="flex min-h-11 items-center md:min-h-8">{{ category.name }}</a></li>
+        {% endfor %}
+        <li><a href="{% url 'catalog:products' %}" class="flex min-h-11 items-center font-semibold md:min-h-8">All products</a></li>
+      </ul>
+    </div>
+    <p class="text-gray-600 md:text-right">&copy; {% now "Y" %} {{ shop_name }}</p>
   </div>
 </footer>
