@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ shop_name }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Order hardware and building supplies online from {{ shop_name }}. Pay with M-Pesa; pickup or delivery.{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+  {% block robots %}{% endblock %}
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body class="flex min-h-screen flex-col">

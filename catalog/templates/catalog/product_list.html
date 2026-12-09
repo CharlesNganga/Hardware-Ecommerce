@@ -2,6 +2,9 @@
 
 {% block title %}{{ title }} | {{ shop_name }}{% endblock %}
 
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}{% endblock %}
+{% block robots %}{% if is_search %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
+
 {% block content %}
   <nav aria-label="Breadcrumb" class="text-sm">
     <a href="{% url 'pages:home' %}" class="underline">Home</a> &rsaquo;
