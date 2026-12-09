@@ -8,4 +8,5 @@
   <h3 class="line-clamp-2 min-h-10 font-semibold text-gray-900"><a href="{{ product.get_absolute_url }}" class="hover:text-brand-600">{{ product.name }}</a></h3>
   <p class="price">{{ product.price|kes }} <span class="text-sm font-normal text-gray-600">/ {{ product.unit }}</span></p>
   {% include "components/stock_badge.html" %}
+  <div class="mt-auto pt-1">{% include "components/add_to_cart.html" %}</div>
 </article>

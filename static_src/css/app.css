@@ -4,6 +4,7 @@
 @source "../../templates";
 @source "../../pages/templates";
 @source "../../catalog/templates";
+@source "../../orders/templates";
 
 @import "./tokens.css";
 @import "./base.css";
