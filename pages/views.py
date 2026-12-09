@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 
 from catalog.models import Brand, Category, Product
@@ -20,3 +21,15 @@ def home(request):
         "brands": Brand.objects.filter(products__is_active=True).distinct()[:6],
     }
     return render(request, "pages/home.html", context)
+
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /cart/",
+        "Disallow: /search/",
+        f"Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml",
+        "",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
